@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoodNoteFA | دفترچه احساسی</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/@majidh1/jalalidatepicker/dist/jalalidatepicker.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>دفترچه احساسات</h1>
+    </header>
+
+    <main>
+
+        <!-- بخش انتخاب احساس -->
+        <section class="mood-section" id="mood-section">
+
+            <h2>امروز حالت چطوره؟</h2>
+
+            <!-- انتخاب تاریخ ثبت احساس -->
+            <div class="date-selection">
+
+                <span>ثبت احساس برای:</span>
+                <span id="selected-date-text"></span>
+
+                <button type="button" id="change-date-button" aria-label="تغییر تاریخ">
+                    <img src="../icons/edit.svg" alt="">
+                </button>
+
+                <!-- ورودی تقویم شمسی -->
+                <input type="text" id="jalali-entry-date" data-jdp data-jdp-max-date="today"
+                    data-jdp-target-value-input="#entry-date" data-jdp-target-value-type="gregorian"
+                    class="hidden-date-input" readonly>
+
+                <!-- تاریخ میلادی برای ذخیره در برنامه -->
+                <input type="hidden" id="entry-date">
+
+            </div>
+
+            <!-- دکمه‌های انتخاب احساس -->
+            <div class="mood-container">
+
+                <button class="mood-button" type="button" data-mood="happy">
+                    <img src="../icons/happy.svg" alt="خوشحال">
+                    <span class="mood-name">خوشحال</span>
+                </button>
+
+                <button class="mood-button" type="button" data-mood="calm">
+                    <img src="../icons/calm.svg" alt="آرام">
+                    <span class="mood-name">آرام</span>
+                </button>
+
+                <button class="mood-button" type="button" data-mood="neutral">
+                    <img src="../icons/neutral.svg" alt="معمولی">
+                    <span class="mood-name">معمولی</span>
+                </button>
+
+                <button class="mood-button" type="button" data-mood="sad">
+                    <img src="../icons/sad.svg" alt="ناراحت">
+                    <span class="mood-name">ناراحت</span>
+                </button>
+
+                <button class="mood-button" type="button" data-mood="nervous">
+                    <img src="../icons/nervous.svg" alt="مضطرب">
+                    <span class="mood-name">مضطرب</span>
+                </button>
+
+                <button class="mood-button" type="button" data-mood="angry">
+                    <img src="../icons/angry.svg" alt="عصبانی">
+                    <span class="mood-name">عصبانی</span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- بخش انتخاب جمله -->
+        <section class="sentence-section" id="sentence-section">
+
+            <h2>کدوم جمله احساست رو بهتر توصیف می‌کنه؟</h2>
+
+            <div class="sentence-container" id="sentence-container">
+            </div>
+
+            <button class="save-button" type="button">
+                ثبت احساس امروز
+            </button>
+
+        </section>
+
+        <!-- گزارش هفتگی -->
+        <section class="weekly-summary">
+
+            <h2>گزارش این هفته</h2>
+
+            <p class="weekly-description">
+                مروری کوتاه بر حال‌وهوای این هفته
+            </p>
+
+            <div class="weekly-days" id="weekly-days">
+
+                <div class="day-item">
+                    <span class="day-name">ش</span>
+                    <span class="day-dot" data-day="0"></span>
+                </div>
+
+                <div class="day-item">
+                    <span class="day-name">ی</span>
+                    <span class="day-dot" data-day="1"></span>
+                </div>
+
+                <div class="day-item">
+                    <span class="day-name">د</span>
+                    <span class="day-dot" data-day="2"></span>
+                </div>
+
+                <div class="day-item">
+                    <span class="day-name">س</span>
+                    <span class="day-dot" data-day="3"></span>
+                </div>
+
+                <div class="day-item">
+                    <span class="day-name">چ</span>
+                    <span class="day-dot" data-day="4"></span>
+                </div>
+
+                <div class="day-item">
+                    <span class="day-name">پ</span>
+                    <span class="day-dot" data-day="5"></span>
+                </div>
+
+                <div class="day-item">
+                    <span class="day-name">ج</span>
+                    <span class="day-dot" data-day="6"></span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- جمع‌بندی هفته -->
+        <div class="weekly-report">
+
+            <h3>
+                <img src="../icons/sprout.svg" alt="جوانه">
+                جمع‌بندی هفته
+            </h3>
+
+            <p id="weekly-report-text">
+                در حال بررسی احساسات این هفته...
+                <img src="../icons/heart.svg" alt="قلب">
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- منوی پایین صفحه -->
+    <nav class="bottom-nav">
+
+        <a href="../html/index.html" class="nav-item active">
+            <img src="../icons/home.svg" alt="خانه">
+            <span>خانه</span>
+        </a>
+
+        <a href="../html/calendar.html" class="nav-item">
+            <img src="../icons/calendar.svg" alt="تقویم">
+            <span>تقویم</span>
+        </a>
+
+        <a href="../html/chart.html" class="nav-item">
+            <img src="../icons/chart.svg" alt="نمودار">
+            <span>نمودار</span>
+        </a>
+
+        <a href="../html/account.html" class="nav-item">
+            <img src="../icons/account.svg" alt="حساب کاربری">
+            <span>حساب کاربری</span>
+        </a>
+
+    </nav>
+
+    <!-- فایل‌های JavaScript -->
+    <script src="https://unpkg.com/@majidh1/jalalidatepicker/dist/jalalidatepicker.min.js"></script>
+    <script src="../js/moods.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/script.js"></script>
+
+</body>
+
+</html>

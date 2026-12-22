@@ -1,0 +1,268 @@
+
+/* =========================
+   تنظیمات کلی
+========================= */
+
+:root {
+    --happy: #f6fc65;
+    --calm: #8afc93;
+    --neutral: #afafaf;
+    --sad: #addbff;
+    --nervous: #f8ae54;
+    --angry: #f94444;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0 0 90px;
+    direction: rtl;
+    background-color: #fcf2fe;
+    color: #000;
+}
+
+
+/* =========================
+   سربرگ
+========================= */
+
+header {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 30px 20px 25px;
+    background-color: #f1cafc;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 12px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #3b054a;
+}
+
+
+/* =========================
+   محتوای اصلی
+========================= */
+
+main {
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+
+/* =========================
+   انتخاب بازه زمانی
+========================= */
+
+.date-range-selector {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    margin: 0 auto 25px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background-color: #fff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.date-input-group {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.date-input-group label {
+    color: #3b054a;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.chart-date-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e3c5eb;
+    border-radius: 10px;
+    background-color: #fcf2fe;
+    color: #333;
+    font-family: inherit;
+    font-size: 13px;
+    text-align: center;
+    cursor: pointer;
+    outline: none;
+}
+
+.chart-date-input:focus {
+    border-color: #c88bd8;
+}
+
+
+/* =========================
+   کارت نمودارها
+========================= */
+
+.chart-section {
+    margin-bottom: 25px;
+    padding: 20px;
+    border-radius: 18px;
+    background-color: #fff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.chart-section h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #000;
+    font-size: 17px;
+}
+
+
+/* =========================
+   نمودار دایره‌ای
+========================= */
+
+.pie-chart-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    min-height: 250px;
+}
+
+.pie-chart {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto;
+}
+
+.pie-chart canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+
+/* =========================
+   راهنمای رنگ احساسات
+========================= */
+
+.pie-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    width: 100%;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+}
+
+.legend-item strong {
+    margin-right: auto;
+    color: #555;
+}
+
+.legend-color {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.legend-color.happy {
+    background-color: var(--happy);
+}
+
+.legend-color.calm {
+    background-color: var(--calm);
+}
+
+.legend-color.neutral {
+    background-color: var(--neutral);
+}
+
+.legend-color.sad {
+    background-color: var(--sad);
+}
+
+.legend-color.nervous {
+    background-color: var(--nervous);
+}
+
+.legend-color.angry {
+    background-color: var(--angry);
+}
+
+
+/* =========================
+   نمودار احساسات روزانه
+========================= */
+
+.line-chart-container {
+    position: relative;
+    width: 100%;
+    height: 260px;
+}
+
+
+/* =========================
+   پیام نبود اطلاعات
+========================= */
+
+.chart-empty-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 150px;
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+    line-height: 2;
+    text-align: center;
+}
+
+
+/* =========================
+   نمایش در موبایل
+========================= */
+
+@media (max-width: 480px) {
+
+    .date-range-selector {
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .chart-date-input {
+        padding: 10px 5px;
+        font-size: 11px;
+    }
+
+    .pie-legend {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .pie-chart {
+        width: 200px;
+        height: 200px;
+    }
+
+    .line-chart-container {
+        height: 220px;
+    }
+
+}

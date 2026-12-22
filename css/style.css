@@ -1,0 +1,648 @@
+
+/* =========================
+   تنظیمات کلی صفحه
+========================= */
+
+:root {
+    /* رنگ احساسات */
+    --happy: #f6fc65;
+    --calm: #8afc93;
+    --neutral: #afafaf;
+    --sad: #addbff;
+    --nervous: #f8ae54;
+    --angry: #f94444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    padding-bottom: 85px;
+    background-color: #fcf2fe;
+    color: #000000;
+    font-family: "Vazirmatn", sans-serif;
+    direction: rtl;
+}
+
+
+/* =========================
+   فونت
+========================= */
+
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../fonts/webfonts/Vazirmatn-Regular.woff2") format("woff2");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../fonts/webfonts/Vazirmatn-Bold.woff2") format("woff2");
+    font-weight: 700;
+}
+
+
+/* =========================
+   سربرگ صفحه
+========================= */
+
+header {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 30px 20px 25px;
+    background-color: #f1cafc;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 12px;
+    color: #3b054a;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+header p {
+    color: #080909;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   محتوای اصلی
+========================= */
+
+main {
+    width: 100%;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+
+/* =========================
+   کادرهای اصلی
+========================= */
+
+.mood-section,
+.sentence-section,
+.weekly-summary,
+.weekly-report {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 20px;
+}
+
+
+/* =========================
+   انتخاب احساس
+========================= */
+
+.mood-section {
+    padding: 35px 30px;
+    background-color: #fafafa;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(7, 147, 61, 0.07);
+}
+
+.mood-section h2 {
+    margin-bottom: 12px;
+    color: #000000;
+    font-size: 22px;
+}
+
+.mood-section p {
+    margin-bottom: 25px;
+    color: #00ff55;
+    font-size: 14px;
+}
+
+.mood-container {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.mood-button {
+    max-width: 100%;
+    min-width: 0;
+    padding: 22px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    background-color: #f7fafc;
+    border: 1px solid #dce7ef;
+    border-radius: 18px;
+    color: #52645a;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.emoji {
+    font-size: 38px;
+}
+
+.mood-name {
+    font-size: 14px;
+}
+
+.mood-button:hover {
+    border-color: black;
+    transform: translateY(-3px);
+}
+
+
+/* رنگ دکمه‌های احساس */
+
+.mood-button[data-mood="happy"] {
+    background-color: var(--happy);
+}
+
+.mood-button[data-mood="calm"] {
+    background-color: var(--calm);
+}
+
+.mood-button[data-mood="neutral"] {
+    background-color: var(--neutral);
+}
+
+.mood-button[data-mood="sad"] {
+    background-color: var(--sad);
+}
+
+.mood-button[data-mood="nervous"] {
+    background-color: var(--nervous);
+}
+
+.mood-button[data-mood="angry"] {
+    background-color: var(--angry);
+}
+
+
+/* =========================
+   انتخاب جمله
+========================= */
+
+.sentence-section {
+    display: none;
+    margin-top: 25px;
+    padding: 35px 30px;
+    background-color: #ffffff;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(50, 90, 65, 0.07);
+}
+
+.sentence-section h2 {
+    margin-bottom: 25px;
+    color: #000000;
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.sentence-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sentence-button {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 16px;
+    background-color: #f7fafc;
+    border: 1px solid #dce7ef;
+    border-radius: 12px;
+    color: #52645a;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: right;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sentence-button:hover {
+    background-color: #e9f0f6;
+    border-color: #9ab8d0;
+}
+
+.sentence-button.selected {
+    background-color: var(--mood-color);
+}
+
+.sentence-button.selected.saved {
+    background-color: #ffffff;
+    border: 2px solid var(--mood-color);
+}
+
+
+/* رنگ جمله‌ها هنگام رفتن موس روی آن‌ها */
+
+.sentence-section[data-mood="happy"] .sentence-button:hover {
+    background-color: var(--happy);
+    border-color: var(--happy);
+}
+
+.sentence-section[data-mood="calm"] .sentence-button:hover {
+    background-color: var(--calm);
+    border-color: var(--calm);
+}
+
+.sentence-section[data-mood="neutral"] .sentence-button:hover {
+    background-color: var(--neutral);
+    border-color: var(--neutral);
+}
+
+.sentence-section[data-mood="sad"] .sentence-button:hover {
+    background-color: var(--sad);
+    border-color: var(--sad);
+}
+
+.sentence-section[data-mood="nervous"] .sentence-button:hover {
+    background-color: var(--nervous);
+    border-color: var(--nervous);
+}
+
+.sentence-section[data-mood="angry"] .sentence-button:hover {
+    background-color: var(--angry);
+    border-color: var(--angry);
+}
+
+
+/* =========================
+   دکمه ثبت احساس
+========================= */
+
+.save-button {
+    max-width: 100%;
+    margin-top: 25px;
+    padding: 14px 35px;
+    background-color: #f1cafc;
+    border: none;
+    border-radius: 12px;
+    color: #3b054a;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.save-button:hover {
+    background-color: #8b0fa6;
+}
+
+
+/* =========================
+   گزارش هفتگی
+========================= */
+
+.weekly-summary {
+    margin: 25px 0;
+    padding: 18px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.weekly-summary h2 {
+    margin-bottom: 6px;
+    color: black;
+    font-size: 18px;
+}
+
+.weekly-description {
+    margin-bottom: 18px;
+    color: #888;
+    font-size: 13px;
+}
+
+.weekly-days {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.day-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+}
+
+.day-name {
+    color: black;
+    font-size: 13px;
+}
+
+.day-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+}
+
+
+/* رنگ احساسات روزهای هفته */
+
+.day-dot.happy {
+    background-color: var(--happy);
+}
+
+.day-dot.calm {
+    background-color: var(--calm);
+}
+
+.day-dot.neutral {
+    background-color: var(--neutral);
+}
+
+.day-dot.sad {
+    background-color: var(--sad);
+}
+
+.day-dot.nervous {
+    background-color: var(--nervous);
+}
+
+.day-dot.angry {
+    background-color: var(--angry);
+}
+
+
+/* جمع‌بندی هفته */
+
+.weekly-report {
+    margin: 25px 0;
+    padding: 18px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(50, 90, 65, 0.07);
+}
+
+.weekly-report h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+#weekly-report-text {
+    display: flex;
+    flex-direction: row;
+    direction: rtl;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    text-align: right;
+}
+
+#weekly-report-text img {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+
+/* =========================
+   منوی پایین صفحه
+========================= */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    z-index: 100;
+    width: 100%;
+    max-width: 100%;
+    height: 75px;
+    padding: 8px 5px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #ffffff;
+    border-top: 1px solid #dce7ef;
+    box-shadow: 0 -3px 15px rgba(50, 90, 65, 0.06);
+}
+
+.nav-item {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: #000000;
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.nav-icon {
+    font-size: 21px;
+}
+
+.nav-item:hover {
+    color: #8b0fa6;
+}
+
+.nav-item.active {
+    color: #3b054a;
+    font-weight: bold;
+}
+
+
+/* =========================
+   انتخاب تاریخ
+========================= */
+
+.date-selection {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin: 8px auto 20px;
+    color: #76527e;
+    font-size: 12px;
+}
+
+#selected-date-text {
+    color: #3b054a;
+    font-weight: bold;
+}
+
+#change-date-button {
+    padding: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+#change-date-button img {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+    opacity: 0.7;
+    transition: 0.2s;
+}
+
+#change-date-button:hover img {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.hidden-date-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* =========================
+   ظاهر تقویم شمسی
+========================= */
+
+jdp-container {
+    border: 1px solid #e8c9ef !important;
+    border-radius: 0 !important;
+    box-shadow: 0 5px 20px rgba(59, 5, 74, 0.12) !important;
+    font-family: "Vazirmatn", sans-serif !important;
+}
+
+jdp-container .selected {
+    background-color: #e8c9ef !important;
+    border-radius: 0 !important;
+    color: #3b054a !important;
+}
+
+jdp-container .today {
+    color: #8b4a9e !important;
+}
+
+jdp-container .jdp-day {
+    border-radius: 0 !important;
+}
+
+/* حذف آیکون‌های افزایش و کاهش ماه و سال */
+
+jdp-container .jdp-icon-plus,
+jdp-container .jdp-icon-minus {
+    display: none !important;
+}
+
+
+/* =========================
+   تبلت و دسکتاپ
+========================= */
+
+@media (min-width: 600px) {
+    .mood-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .week-container {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 900px) {
+    main {
+        margin: 40px auto;
+    }
+
+    .mood-section {
+        padding: 45px 40px;
+    }
+
+    .mood-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .week-container {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================
+   موبایل
+========================= */
+
+@media (max-width: 600px) {
+    main {
+        padding: 0 12px;
+    }
+
+    .mood-section,
+    .sentence-section {
+        padding: 25px 15px;
+    }
+
+    .weekly-report {
+        padding: 25px 12px;
+    }
+
+    .mood-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .week-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nav-item {
+        font-size: 10px;
+    }
+
+    .nav-icon {
+        font-size: 19px;
+    }
+}
+
+
+/* =========================
+   موبایل کوچک
+========================= */
+
+@media (max-width: 380px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    header p {
+        font-size: 13px;
+    }
+}

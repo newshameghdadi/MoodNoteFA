@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoodNoteFA | نمودار احساسات</title>
+
+    <!-- استایل‌ها -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/chart.css">
+
+    <!-- کتابخانه تقویم شمسی -->
+    <link rel="stylesheet" href="https://unpkg.com/@majidh1/jalalidatepicker/dist/jalalidatepicker.min.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>نمودار احساسات</h1>
+    </header>
+
+    <main>
+
+        <!-- انتخاب بازه زمانی -->
+        <div class="date-range-selector">
+
+            <div class="date-input-group">
+
+                <label for="start-jalali-date">از تاریخ</label>
+
+                <input
+                    type="text"
+                    id="start-jalali-date"
+                    class="chart-date-input"
+                    data-jdp
+                    data-jdp-max-date="today"
+                    data-jdp-target-value-input="#start-date"
+                    data-jdp-target-value-type="gregorian"
+                    placeholder="انتخاب تاریخ شروع"
+                    readonly
+                >
+
+                <input type="hidden" id="start-date">
+
+            </div>
+
+            <div class="date-input-group">
+
+                <label for="end-jalali-date">تا تاریخ</label>
+
+                <input
+                    type="text"
+                    id="end-jalali-date"
+                    class="chart-date-input"
+                    data-jdp
+                    data-jdp-max-date="today"
+                    data-jdp-target-value-input="#end-date"
+                    data-jdp-target-value-type="gregorian"
+                    placeholder="انتخاب تاریخ پایان"
+                    readonly
+                >
+
+                <input type="hidden" id="end-date">
+
+            </div>
+
+        </div>
+
+        <!-- نمودار توزیع احساسات -->
+        <section class="chart-section">
+
+            <h2>توزیع احساسات</h2>
+
+            <div class="pie-chart-container">
+
+                <p id="pie-empty-message" class="chart-empty-message">
+                    لطفاً تاریخ شروع و پایان را انتخاب کنید.
+                </p>
+
+                <div class="pie-chart">
+                    <canvas id="moodPieChart"></canvas>
+                </div>
+
+                <!-- راهنمای رنگ احساسات -->
+                <div class="pie-legend">
+
+                    <div class="legend-item">
+                        <span class="legend-color happy"></span>
+                        <span>خوشحال</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color calm"></span>
+                        <span>آرام</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color neutral"></span>
+                        <span>معمولی</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color sad"></span>
+                        <span>ناراحت</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color nervous"></span>
+                        <span>مضطرب</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color angry"></span>
+                        <span>عصبانی</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- نمودار روند تغییر احساسات -->
+        <section class="chart-section">
+
+            <h2>روند تغییر احساسات</h2>
+
+            <div class="line-chart-container">
+
+                <p id="line-empty-message" class="chart-empty-message">
+                    لطفاً تاریخ شروع و پایان را انتخاب کنید.
+                </p>
+
+                <canvas id="moodLineChart"></canvas>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- منوی پایین صفحه -->
+    <nav class="bottom-nav">
+
+        <a href="../html/index.html" class="nav-item">
+            <img src="../icons/home.svg" alt="خانه">
+            <span>خانه</span>
+        </a>
+
+        <a href="../html/calendar.html" class="nav-item">
+            <img src="../icons/calendar.svg" alt="تقویم">
+            <span>تقویم</span>
+        </a>
+
+        <a href="../html/chart.html" class="nav-item active">
+            <img src="../icons/chart.svg" alt="نمودار">
+            <span>نمودار</span>
+        </a>
+
+        <a href="../html/account.html" class="nav-item">
+            <img src="../icons/account.svg" alt="حساب کاربری">
+            <span>حساب کاربری</span>
+        </a>
+
+    </nav>
+
+    <!-- کتابخانه‌های موردنیاز -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/@majidh1/jalalidatepicker/dist/jalalidatepicker.min.js"></script>
+
+    <!-- فایل‌های JavaScript پروژه -->
+    <script src="../js/moods.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/chart.js"></script>
+
+</body>
+
+</html>

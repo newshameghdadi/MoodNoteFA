@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoodNoteFA | تقویم احساسات</title>
+
+    <!-- استایل‌ها -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/calendar.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>تقویم احساسات</h1>
+    </header>
+
+    <main class="calendar-main">
+
+        <!-- تقویم ماهانه -->
+        <section class="calendar-card">
+
+            <div class="calendar-heading">
+
+                <button class="month-button" id="prev-month" type="button">‹</button>
+
+                <h2 id="month-title">آبان ۱۴۰۵</h2>
+
+                <button class="month-button" id="next-month" type="button">›</button>
+
+            </div>
+
+            <!-- روزهای هفته -->
+            <div class="calendar-grid calendar-weekdays">
+                <span>ش</span>
+                <span>ی</span>
+                <span>د</span>
+                <span>س</span>
+                <span>چ</span>
+                <span>پ</span>
+                <span>ج</span>
+            </div>
+
+            <!-- روزهای ماه -->
+            <div class="calendar-grid calendar-days"></div>
+
+            <!-- راهنمای رنگ احساسات -->
+            <div class="calendar-legend">
+                <span><i class="legend-dot happy"></i>خوشحال</span>
+                <span><i class="legend-dot calm"></i>آرام</span>
+                <span><i class="legend-dot neutral"></i>معمولی</span>
+                <span><i class="legend-dot sad"></i>ناراحت</span>
+                <span><i class="legend-dot nervous"></i>مضطرب</span>
+                <span><i class="legend-dot angry"></i>عصبانی</span>
+            </div>
+
+        </section>
+
+        <!-- جزئیات روز انتخاب‌شده -->
+        <section class="selected-day-card">
+
+            <h2>جزئیات روز انتخاب‌شده</h2>
+
+            <p id="selected-day-text">
+                برای دیدن احساس ثبت‌شده، روی یکی از روزهای تقویم بزن.
+            </p>
+
+            <div id="selected-day-details" style="display: none;">
+
+                <div id="selected-day-mood"></div>
+
+                <p id="selected-day-sentence"></p>
+
+                <!-- عملیات ثبت، ویرایش و حذف -->
+                <div class="calendar-actions" id="calendar-actions">
+
+                    <button id="add-entry-button" type="button" style="display: none;">
+                        ثبت احساس
+                    </button>
+
+                    <button id="edit-entry-button" type="button">
+                        <span>✎</span>
+                        ویرایش ثبت
+                    </button>
+
+                    <button id="delete-entry-button" type="button">
+                        <span>×</span>
+                        حذف ثبت
+                    </button>
+
+                </div>
+
+                <!-- پنل ویرایش احساس -->
+                <div id="edit-entry-panel" class="edit-entry-panel" style="display: none;">
+
+                    <h3 id="edit-panel-title">ویرایش احساس این روز</h3>
+
+                    <p class="editor-description">
+                        احساس جدید خود را انتخاب کن.
+                    </p>
+
+                    <!-- انتخاب احساس -->
+                    <div id="edit-mood-options" class="edit-mood-options"></div>
+
+                    <!-- انتخاب جمله -->
+                    <div id="edit-sentence-section" class="edit-sentence-section" style="display: none;">
+
+                        <p class="editor-description">
+                            جمله موردنظر خود را انتخاب کن.
+                        </p>
+
+                        <div id="edit-sentence-options" class="edit-sentence-options"></div>
+
+                    </div>
+
+                    <!-- ذخیره تغییرات یا انصراف -->
+                    <div class="editor-actions">
+
+                        <button id="save-edit-button" type="button">
+                            ذخیره تغییرات
+                        </button>
+
+                        <button id="cancel-edit-button" type="button">
+                            انصراف
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- منوی پایین صفحه -->
+    <nav class="bottom-nav">
+
+        <a href="../html/index.html" class="nav-item">
+            <img src="../icons/home.svg" alt="خانه">
+            <span>خانه</span>
+        </a>
+
+        <a href="../html/calendar.html" class="nav-item active">
+            <img src="../icons/calendar.svg" alt="تقویم">
+            <span>تقویم</span>
+        </a>
+
+        <a href="../html/chart.html" class="nav-item">
+            <img src="../icons/chart.svg" alt="نمودار">
+            <span>نمودار</span>
+        </a>
+
+        <a href="../html/account.html" class="nav-item">
+            <img src="../icons/account.svg" alt="حساب کاربری">
+            <span>حساب کاربری</span>
+        </a>
+
+    </nav>
+
+    <!-- فایل‌های JavaScript -->
+    <script src="../js/moods.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/calendar.js"></script>
+
+</body>
+
+</html>

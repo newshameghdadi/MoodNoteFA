@@ -1,0 +1,534 @@
+
+/* =========================
+   هدر صفحه تقویم
+========================= */
+
+header {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 30px 20px 25px;
+    background-color: #f1cafc;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 12px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #3b054a;
+}
+
+
+/* =========================
+   ساختار اصلی صفحه تقویم
+========================= */
+
+.calendar-main {
+    max-width: 700px;
+    margin: 17px auto;
+    padding: 0 12px;
+}
+
+.calendar-card,
+.selected-day-card {
+    margin-bottom: 12px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(50, 90, 65, 0.07);
+}
+
+
+/* =========================
+   عنوان ماه و دکمه‌های تغییر ماه
+========================= */
+
+.calendar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.calendar-heading h2 {
+    font-size: 20px;
+    color: var(--main-color);
+}
+
+.month-button {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--page-bg);
+    color: var(--main-color);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+
+/* =========================
+   چیدمان روزهای هفته و ماه
+========================= */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    text-align: center;
+}
+
+.calendar-weekdays {
+    margin-bottom: 12px;
+    color: #777;
+    font-size: 13px;
+}
+
+.calendar-days {
+    row-gap: 10px;
+}
+
+.calendar-day,
+.calendar-empty {
+    min-width: 0;
+    aspect-ratio: 1;
+}
+
+.calendar-day {
+    border: none;
+    border-radius: 12px;
+    background-color: #f4f5f3;
+    color: #333;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.calendar-day:hover {
+    transform: scale(1.06);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================
+   رنگ روزها بر اساس احساس
+========================= */
+
+.calendar-day.happy,
+.legend-dot.happy {
+    background-color: var(--happy);
+}
+
+.calendar-day.calm,
+.legend-dot.calm {
+    background-color: var(--calm);
+}
+
+.calendar-day.neutral,
+.legend-dot.neutral {
+    background-color: var(--neutral);
+}
+
+.calendar-day.sad,
+.legend-dot.sad {
+    background-color: var(--sad);
+}
+
+.calendar-day.nervous,
+.legend-dot.nervous {
+    background-color: var(--nervous);
+}
+
+.calendar-day.angry,
+.legend-dot.angry {
+    background-color: var(--angry);
+}
+
+
+/* =========================
+   راهنمای رنگ احساسات
+========================= */
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 18px;
+    margin-top: 25px;
+    font-size: 12px;
+}
+
+.calendar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+
+/* =========================
+   جزئیات روز انتخاب‌شده
+========================= */
+
+.selected-day-card h2 {
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.selected-day-card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   نمایش احساس و آیکون
+========================= */
+
+#selected-day-mood {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.mood-detail-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+
+/* =========================
+   نمایش جمله انتخاب‌شده
+========================= */
+
+#selected-day-sentence {
+    padding: 12px;
+    border-radius: 12px;
+    background-color: var(--mood-color, #f5f5f5);
+    color: black;
+    text-align: center;
+    line-height: 2;
+    font-size: 13px;
+    transition: background-color 0.3s;
+}
+
+
+/* =========================
+   دکمه‌های افزودن، ویرایش و حذف
+========================= */
+
+.calendar-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.calendar-actions button {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#add-entry-button,
+#edit-entry-button {
+    background-color: #f1cafc;
+    color: #3b054a;
+}
+
+#add-entry-button {
+    border: none;
+    border-radius: 10px;
+    padding: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#delete-entry-button {
+    background-color: #fce4e4;
+    color: #a52a2a;
+}
+
+.calendar-actions button:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   بخش ویرایش احساس
+========================= */
+
+.edit-entry-panel {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #eee;
+}
+
+.edit-entry-panel h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: var(--main-color);
+}
+
+.editor-description {
+    margin: 12px 0;
+    color: #777;
+    font-size: 13px;
+}
+
+
+/* =========================
+   انتخاب احساس جدید
+========================= */
+
+.edit-mood-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+    margin: 25px 0;
+}
+
+.edit-mood-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 22px 10px;
+    border: 1px solid #dce7ef;
+    border-radius: 18px;
+    color: #52645a;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    box-shadow: none;
+    transition: border-color 0.2s ease;
+}
+
+/* آیکون احساسات */
+
+.edit-mood-button img {
+    width: 35px;
+    height: 35px;
+    border: none;
+    outline: none;
+    object-fit: contain;
+}
+
+/* رنگ پس‌زمینه احساسات */
+
+.edit-mood-button[data-mood="happy"] {
+    background-color: var(--happy);
+}
+
+.edit-mood-button[data-mood="calm"] {
+    background-color: var(--calm);
+}
+
+.edit-mood-button[data-mood="neutral"] {
+    background-color: var(--neutral);
+}
+
+.edit-mood-button[data-mood="sad"] {
+    background-color: var(--sad);
+}
+
+.edit-mood-button[data-mood="nervous"] {
+    background-color: var(--nervous);
+}
+
+.edit-mood-button[data-mood="angry"] {
+    background-color: var(--angry);
+}
+
+/* حالت انتخاب‌شده */
+
+.edit-mood-button.selected {
+    border: 2px solid #222;
+}
+
+/* حذف کادر فوکوس اضافی */
+
+.edit-mood-button:focus,
+.edit-mood-button:focus-visible,
+.edit-mood-button:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+
+/* =========================
+   انتخاب جمله جدید
+========================= */
+
+.edit-sentence-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.edit-sentence-button {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #dce7ef;
+    border-radius: 12px;
+    background-color: #f7fafc;
+    color: #52645a;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: right;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* حالت قرار گرفتن موس روی جمله */
+
+.edit-sentence-button:hover {
+    background-color: var(--mood-color);
+    border-color: var(--mood-color);
+}
+
+/* جمله انتخاب‌شده */
+
+.edit-sentence-button.selected {
+    background-color: color-mix(in srgb, var(--mood-color) 25%, white);
+    border: 2px solid var(--mood-color);
+    color: #52645a;
+    outline: none;
+    box-shadow: none;
+}
+
+
+/* =========================
+   دکمه‌های ذخیره و انصراف
+========================= */
+
+.editor-actions {
+    display: flex !important;
+    flex-direction: row;
+    gap: 10px;
+    width: 100%;
+    margin-top: 20px;
+    padding: 5px 0;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.editor-actions button {
+    display: block !important;
+    flex: 1;
+    min-height: 42px;
+    padding: 11px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#save-edit-button {
+    display: block;
+    padding: 11px;
+    border: none;
+    border-radius: 10px;
+    background-color: #f1cbfc !important;
+    color: #3b054a !important;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    opacity: 1;
+    visibility: visible;
+}
+
+#cancel-edit-button {
+    background-color: #eee;
+    color: #555 !important;
+}
+
+
+/* =========================
+   مشخص کردن روز انتخاب‌شده
+========================= */
+
+.calendar-day.selected-day {
+    outline: 2px solid var(--main-color);
+    outline-offset: 2px;
+}
+
+
+/* =========================
+   واکنش‌گرایی در نمایشگرهای بزرگ
+========================= */
+
+@media (min-width: 600px) {
+    .edit-mood-options {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================
+   واکنش‌گرایی در موبایل
+========================= */
+
+@media (max-width: 480px) {
+
+    .calendar-card,
+    .selected-day-card {
+        padding: 16px;
+    }
+
+    .calendar-grid {
+        gap: 5px;
+    }
+
+    .calendar-day {
+        border-radius: 9px;
+        font-size: 12px;
+    }
+
+    .calendar-legend {
+        gap: 10px 12px;
+    }
+
+    .calendar-actions button,
+    .editor-actions button {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+
+    .edit-mood-options {
+        gap: 7px;
+    }
+
+    .edit-mood-button {
+        padding: 10px 4px;
+    }
+
+}
