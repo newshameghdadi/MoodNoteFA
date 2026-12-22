@@ -1,50 +1,60 @@
-# MoodNoteFA - Persian Mood Diary
+# MoodNoteFA – Persian Mood Diary
 
-A simple Persian mood diary web application built with HTML, CSS, and JavaScript. Users can record their daily moods, view previous entries in a calendar, and explore mood statistics through charts.
+MoodNoteFA is a Persian, right-to-left (RTL) mood diary web application developed using HTML, CSS, and JavaScript. It provides a simple and user-friendly way to track daily emotions by allowing users to select their mood and choose from predefined sentences instead of writing lengthy journal entries.
 
-## Project structure
-
-- `html/` — HTML pages (home, calendar, charts, account)
-- `css/` — stylesheets for application pages
-- `js/` — JavaScript logic, mood data, storage, calendar, and charts
-- `fonts/` — local font files
-- `icons/` — mood icons and application icons
-- `README.md` — project documentation
+The application helps users keep track of their emotional experiences, review their mood history, and explore mood patterns through visual charts.
 
 ## Features
 
-- Select one of six moods: happy, calm, neutral, sad, nervous, or angry.
-- Choose a predefined sentence for the selected mood.
-- Select dates using the Persian (Jalali) date picker.
-- Save and update daily mood entries.
-- Store entries in browser Local Storage.
-- View mood history in a calendar.
-- Display a weekly mood summary.
-- Visualize mood statistics using doughnut and timeline charts.
-- Filter chart data by a custom date range.
+- **Daily Mood Tracking:** Choose from six different moods: Happy, Calm, Neutral, Sad, Nervous, and Angry.
+- **Predefined Mood Sentences:** Select a sentence that best describes your current feelings.
+- **Persian Date Support:** Navigate and select dates using the Jalali calendar.
+- **Daily Entries:** Save or update one mood entry per day.
+- **Local Data Storage:** Store mood entries directly in the browser using Local Storage.
+- **Mood Calendar:** Review previously recorded moods through an interactive calendar.
+- **Weekly Summary:** Get an overview of mood records for the week.
+- **Mood Statistics:** Explore emotional patterns using doughnut and timeline charts.
+- **Custom Date Filtering:** Analyze mood statistics within a selected date range.
+- **Persian UI:** A fully Persian interface with right-to-left layout support.
 
-## Technologies and libraries
+## Technologies & Libraries
 
 - HTML5
 - CSS3
-- JavaScript
+- JavaScript (Vanilla JS)
 - Browser Local Storage
-- [Chart.js](https://www.chartjs.org/) — charts
-- [Jalali Datepicker](https://github.com/majidh1/JalaliDatepicker) — Persian date picker
+- [Chart.js](https://www.chartjs.org/) – Data visualization and charts
+- [Jalali Datepicker](https://github.com/majidh1/JalaliDatepicker) – Persian date selection
+- [Vazirmatn](https://github.com/rastikerdar/vazirmatn) – Persian typography
 
-## Run locally
+## Project Structure
 
-1. Open the project folder in Visual Studio Code.
-2. Install the Live Server extension.
-3. Open `html/index.html`.
-4. Right-click and select **Open with Live Server**.
+```text
+MoodNoteFA/
+├── css/          # Application stylesheets
+├── fonts/        # Local font files
+├── html/         # HTML pages
+├── icons/        # Mood and interface icons
+├── js/           # JavaScript modules and application logic
+└── README.md     # Project documentation
+```
 
-## Data storage
+## Run Locally
 
-Mood entries are stored in the browser's Local Storage. Data is not sent to a backend server.
+To run the application on your local machine:
 
-Clearing browser storage may permanently remove saved entries.
+1. Clone or download this repository.
+2. Open the project folder in Visual Studio Code.
+3. Install the **Live Server** extension.
+4. Open `html/index.html`.
+5. Right-click and select **Open with Live Server**.
 
-## Development status
+## Data Storage & Privacy
 
-The account page is currently under development.
+Mood entries are stored locally in the browser using Local Storage. No backend server or external database is used to store user entries.
+
+**Important:** Clearing the browser's Local Storage may permanently delete saved mood entries.
+
+## Development Status
+
+The account page is currently under development. Other application sections are available for local use.
